@@ -1,0 +1,127 @@
+﻿n,modulo,campo,etiqueta,tipo,dominio_unidad,obligatorio,condicion_aparicion,uso_analitico
+1,A. Encabezado comun,id_evento,ID del registro,uuid,automatico,Si,siempre,Clave primaria / deduplicacion
+2,A. Encabezado comun,id_operacion,Operacion o campana,select_one,lista de campanas,Si,siempre,Agrupacion del esfuerzo; series temporales
+3,A. Encabezado comun,fecha_hora_inicio,Inicio del evento,dateTime,automatico,Si,siempre,Calculo de esfuerzo
+4,A. Encabezado comun,fecha_hora_fin,Fin del evento,dateTime,automatico,Si,siempre,Horas-persona
+5,A. Encabezado comun,operador_id,Operador responsable,select_one,lista de operadores,Si,siempre,Covariable operador en CPUE
+6,A. Encabezado comun,n_personas_cuadrilla,Personas en la cuadrilla,integer,1-10,Si,siempre,Horas-persona
+7,A. Encabezado comun,predio,Predio / unidad de manejo,select_one,lista,Si,siempre,Denominador espacial
+8,A. Encabezado comun,n_autorizacion,N de autorizacion o permiso,text,-,Si,siempre,Trazabilidad legal
+9,A. Encabezado comun,motivo,Motivo de la operacion,select_one,ganaderia|conservacion|zoonosis|investigacion,Si,siempre,Estratificacion de efectividad
+10,A. Encabezado comun,geopoint,Coordenada,geopoint,WGS84,Si,siempre,Georreferencia
+11,A. Encabezado comun,precision_gps_m,Precision GPS,decimal,m,Si,siempre,Filtro de calidad (<=10 m)
+12,A. Encabezado comun,temperatura_c,Temperatura,decimal,C,No,siempre,Covariable de CPUE
+13,A. Encabezado comun,precipitacion,Precipitacion,select_one,nula|llovizna|lluvia|nieve,Si,siempre,Explica falsos disparos
+14,A. Encabezado comun,viento,Viento,select_one,calmo|leve|moderado|fuerte,Si,siempre,Clave para acecho y lazos
+15,A. Encabezado comun,fase_lunar,Fase lunar,select_one,nueva|creciente|llena|menguante,No,disparo nocturno,Covariable de exito nocturno
+16,A. Encabezado comun,estado_sustrato,Estado del sustrato,select_one,seco|humedo|barro|helada|nieve,Si,cepo|lazo|huachi,Funcionamiento del dispositivo
+17,A. Encabezado comun,herramienta,Herramienta que reporta,select_one,cepo|lazo|huachi|arma_de_fuego,Si,siempre,RAMIFICACION PRINCIPAL del formulario
+18,A. Encabezado comun,tipo_evento,Tipo de evento,select_one,colocacion|revision|retiro|sesion_disparo,Si,siempre,Define el modulo siguiente
+19,A. Encabezado comun,fecha_hora_sincronizacion,Sincronizacion,dateTime,automatico,Si,siempre,Auditoria de integridad
+20,B1. Colocacion CEPO,id_dispositivo,ID del cepo (QR),barcode,codigo QR/placa,Si,herramienta=cepo y evento=colocacion,Unidad de esfuerzo
+21,B1. Colocacion CEPO,id_estacion,ID de la estacion,text,codigo,Si,idem,Agrupacion de dispositivos
+22,B1. Colocacion CEPO,marca_modelo,Marca y modelo,select_one,lista,Si,idem,Comparacion de desempeno entre modelos
+23,B1. Colocacion CEPO,numero_tamano,Numero / tamano,select_one,1.5|2|3|MB-550|otro,Si,idem,Selectividad por tamano
+24,B1. Colocacion CEPO,tipo_mordaza,Tipo de mordaza,select_one,estandar|offset|laminada|acolchada,Si,idem,Indice de lesion; cumplimiento BMP
+25,B1. Colocacion CEPO,n_resortes,Numero de resortes,integer,1-4,No,idem,Potencia de sujecion
+26,B1. Colocacion CEPO,tension_plato_kg,Tension del plato,decimal,kg,No,idem,Selectividad frente a no objetivo
+27,B1. Colocacion CEPO,tipo_anclaje,Anclaje,select_one,estaca|drag|arbol|cable_de_tierra,Si,idem,Tasa de escape
+28,B1. Colocacion CEPO,largo_cadena_cm,Largo de cadena,integer,cm,No,idem,Lesiones y enredos
+29,B1. Colocacion CEPO,n_swivels,Eslabones giratorios,integer,0-4,No,idem,Bienestar
+30,B1. Colocacion CEPO,amortiguador,Amortiguador / resorte,select_one,si|no,No,idem,Indice de lesion
+31,B1. Colocacion CEPO,tipo_set,Tipo de set,select_one,ciego_sendero|dirt_hole|flat_set|paso_de_cerco|en_carrona|aguada,Si,idem,Efectividad por tecnica
+32,B1. Colocacion CEPO,cebo_tipo,Cebo,select_one,lista,Si,idem,Efectividad del atrayente
+33,B1. Colocacion CEPO,atrayente_tipo,Atrayente / lure,select_one,glandular|orina|alimenticio|visual|ninguno,Si,idem,Efectividad del atrayente
+34,B1. Colocacion CEPO,distancia_camino_m,Distancia al camino,integer,m,No,idem,Riesgo no objetivo y accesibilidad
+35,B1. Colocacion CEPO,habitat,Habitat / cobertura,select_one,lista local,Si,idem,Estratificacion espacial de CPUE
+36,B1. Colocacion CEPO,riesgo_no_objetivo,Riesgo no objetivo previsto,select_one,bajo|medio|alto,Si,idem,Gestion de riesgo
+37,B1. Colocacion CEPO,estado_funcional_verificado,Funcionamiento verificado,select_one,si|no,Si,idem,Requisito SOP
+38,B1. Colocacion CEPO,rotulado_colocado,Trampa rotulada e identificada,select_one,si|no,Si,idem,Requisito legal
+39,B1. Colocacion CEPO,foto_set,Foto del set,image,-,Si,idem,Verificacion
+40,B2. Colocacion LAZO,funcion_lazo,Funcion del lazo,select_one,contencion_viva|letal,Si,herramienta=lazo y evento=colocacion,Define comparabilidad e interpretacion
+41,B2. Colocacion LAZO,posicion_prevista,Posicion de captura prevista,select_one,cuello|pie,Si,idem,Bienestar y selectividad
+42,B2. Colocacion LAZO,diametro_cable_mm,Diametro del cable,decimal,mm,Si,idem,Cumplimiento BMP
+43,B2. Colocacion LAZO,construccion_cable,Construccion del cable,select_one,1x19|7x7|7x19|otro,No,idem,Durabilidad
+44,B2. Colocacion LAZO,largo_cable_cm,Largo del cable,integer,cm,Si,idem,Circulo de captura
+45,B2. Colocacion LAZO,tipo_traba,Tipo de traba,select_one,relajante|no_relajante|candado,Si,idem,Bienestar; letal vs contencion
+46,B2. Colocacion LAZO,tope_bucle_mm,Tope de bucle (loop stop),integer,mm,Si,idem,Selectividad frente a especies menores
+47,B2. Colocacion LAZO,breakaway,Dispositivo de rotura,select_one,si|no,Si,idem,Liberacion de no objetivo grande
+48,B2. Colocacion LAZO,carga_ruptura_kg,Carga de ruptura,integer,kg,No,breakaway=si,Selectividad
+49,B2. Colocacion LAZO,diametro_bucle_cm,Diametro del bucle,integer,cm,Si,idem,Selectividad por talla
+50,B2. Colocacion LAZO,altura_borde_inferior_cm,Altura del borde inferior,integer,cm,Si,idem,Selectividad por talla
+51,B2. Colocacion LAZO,tipo_paso,Contexto de colocacion,select_one,bajo_alambrado|sendero|brecha|madriguera|carrona,Si,idem,Efectividad por contexto
+52,B2. Colocacion LAZO,circulo_captura_despejado,Circulo de captura despejado,select_one,si|no,Si,idem,Enredos y lesiones
+53,B3. Colocacion HUACHI,material_huachi,Material del lazo,select_one,cordel_vegetal|nylon|alambre|cable_acero,Si,herramienta=huachi y evento=colocacion,Comparabilidad y bienestar
+54,B3. Colocacion HUACHI,mecanismo,Mecanismo,select_one,pertiga_flexible|resorte|peso|fijo,Si,idem,Eficiencia de captura
+55,B3. Colocacion HUACHI,altura_lazo_cm,Altura del lazo,integer,cm,Si,idem,Selectividad
+56,B3. Colocacion HUACHI,elementos_guia,Elementos de guia / obstruccion,select_one,si|no,Si,idem,Eficiencia del set
+57,B3. Colocacion HUACHI,tiempo_armado_min,Tiempo de armado,integer,min,No,idem,Costo operativo
+58,B3. Colocacion HUACHI,revision_diaria_posible,Admite revision diaria,select_one,si|no,Si,idem,Marca datos no comparables si es no
+59,C. Revision (cepo/lazo/huachi),id_dispositivo_rev,ID del dispositivo (QR),barcode,codigo,Si,evento=revision,Vinculo con la colocacion
+60,C. Revision (cepo/lazo/huachi),metodo_revision,Metodo de revision,select_one,presencial|remota,Si,evento=revision,Cumplimiento y tiempo de retencion
+61,C. Revision (cepo/lazo/huachi),estado_dispositivo,Estado del dispositivo,select_one,activo_sin_novedad|disparado_vacio|disparado_con_captura|desarmado|inhabilitado_clima|danado|faltante|no_localizado,Si,evento=revision,NUMERADOR Y DENOMINADOR de todos los indices
+62,C. Revision (cepo/lazo/huachi),evidencia_visita,Evidencia de visita sin captura,select_multiple,huellas|excavacion|cebo_consumido|pelos|heces|ninguna,Si,evento=revision,Detectabilidad y evitacion (trap-shyness)
+63,C. Revision (cepo/lazo/huachi),re_armado,Se re-arma el dispositivo,select_one,si|no,Si,evento=revision,CRITICO: continuidad del esfuerzo
+64,C. Revision (cepo/lazo/huachi),motivo_no_rearmado,Motivo de no re-armar,select_one,fin_campana|dano|clima|seguridad|objetivo_logrado,Si,re_armado=no,Cierre del intervalo de esfuerzo
+65,C. Revision (cepo/lazo/huachi),tiempo_en_sitio_min,Tiempo en el sitio,integer,min,Si,evento=revision,Horas-persona
+66,C. Revision (cepo/lazo/huachi),n_animales,Numero de animales capturados,integer,0-10,Si,evento=revision,Abre modulo F (repetible)
+67,D. Retiro,id_dispositivo_ret,ID del dispositivo (QR),barcode,codigo,Si,evento=retiro,Cierra el periodo de esfuerzo
+68,D. Retiro,motivo_retiro,Motivo del retiro,select_one,fin_campana|objetivo_logrado|baja_actividad|clima|seguridad|conflicto|dano,Si,evento=retiro,Analisis de abandono de sitios
+69,D. Retiro,estado_equipo,Estado del equipo,select_one,operativo|danado|perdido,Si,evento=retiro,Inventario y costos
+70,D. Retiro,sitio_restaurado,Sitio restaurado,select_one,si|no,Si,evento=retiro,Cumplimiento ambiental
+71,E1. Sesion de disparo,id_sesion,ID de sesion,uuid,automatico,Si,herramienta=arma_de_fuego,Unidad de esfuerzo
+72,E1. Sesion de disparo,modalidad,Modalidad,select_multiple,acecho_diurno|acecho_nocturno|espera_en_puesto|llamado|foqueo|desde_vehiculo|con_perros|oportunista,Si,idem,CPUE por modalidad
+73,E1. Sesion de disparo,n_cazadores,Numero de cazadores,integer,1-10,Si,idem,Horas-cazador
+74,E1. Sesion de disparo,arma_calibre,Arma y calibre,select_one,lista,Si,idem,Eficiencia balistica
+75,E1. Sesion de disparo,optica,Optica,select_one,ninguna|diurna|nocturna|termica,Si,idem,Efecto de la tecnologia en el exito
+76,E1. Sesion de disparo,puesta_a_cero_verificada,Puesta a cero verificada,select_one,si|no,Si,idem,Requisito SOP de bienestar
+77,E2. Desplazamiento,medio_desplazamiento,Medio de desplazamiento,select_one,a_pie|caballo|vehiculo|cuatriciclo|embarcacion,Si,herramienta=arma_de_fuego,Esfuerzo y costo
+78,E2. Desplazamiento,km_recorridos,Kilometros recorridos,decimal,km,Si,idem,CPUE por km; indice de abundancia si la ruta es fija
+79,E2. Desplazamiento,tiempo_desplazamiento_min,Tiempo de desplazamiento,integer,min,Si,idem,Descuento del tiempo efectivo de caza
+80,E2. Desplazamiento,track_gps,Track GPS,file,gpx/geotrace,No,idem,Medicion automatica del esfuerzo
+81,E2. Desplazamiento,ruta_fija,Ruta fija repetible,select_one,si|no,Si,idem,Habilita uso como indice temporal
+82,E3. Puesto / acecho (repetible),id_puesto,ID del puesto,integer,1-n,Si,herramienta=arma_de_fuego,CPUE por puesto
+83,E3. Puesto / acecho (repetible),hora_inicio_puesto,Hora de inicio,dateTime,automatico,Si,idem,Tiempo de espera
+84,E3. Puesto / acecho (repetible),hora_fin_puesto,Hora de fin,dateTime,automatico,Si,idem,Tiempo de espera
+85,E3. Puesto / acecho (repetible),tipo_puesto,Tipo de puesto,select_one,llamado|espera_carrona|espera_aguada|mirador|acecho_movil,Si,idem,Efectividad por tecnica
+86,E3. Puesto / acecho (repetible),tipo_reclamo,Tipo de reclamo,select_one,presa_en_apuro|aullido|cria|ninguno,Si,tipo_puesto=llamado,Efectividad del reclamo
+87,E3. Puesto / acecho (repetible),viento_relativo,Viento relativo al puesto,select_one,a_favor|en_contra|cruzado,Si,idem,Explica exito/fracaso
+88,E3. Puesto / acecho (repetible),visibilidad_m,Visibilidad,integer,m,No,idem,Covariable de deteccion
+89,E3. Puesto / acecho (repetible),n_detectados,Canidos detectados,integer,0-n,Si,idem,Indice de abundancia independiente de la captura
+90,E3. Puesto / acecho (repetible),n_respondieron,Respondieron al llamado,integer,0-n,Si,tipo_puesto=llamado,Tasa de respuesta
+91,E3. Puesto / acecho (repetible),n_aproximaciones_tiro,Aproximaciones a distancia de tiro,integer,0-n,Si,idem,Separa deteccion de oportunidad
+92,E4. Encuentro / disparo (repetible),hora_encuentro,Hora del encuentro,dateTime,automatico,Si,herramienta=arma_de_fuego,Patron horario de actividad
+93,E4. Encuentro / disparo (repetible),especie_observada,Especie observada,select_one,lista de canidos + otras,Si,idem,Objetivo vs no objetivo
+94,E4. Encuentro / disparo (repetible),distancia_m,Distancia estimada de tiro,integer,m,Si,hubo disparo,Eficiencia balistica
+95,E4. Encuentro / disparo (repetible),n_disparos,Disparos efectuados,integer,0-n,Si,idem,Denominador de eficiencia balistica
+96,E4. Encuentro / disparo (repetible),posicion_impacto,Posicion del impacto,select_one,cabeza|torax|otro|sin_impacto,Si,n_disparos>0,Bienestar
+97,E4. Encuentro / disparo (repetible),resultado_disparo,Resultado,select_one,abatido_en_el_acto|abatido_tras_seguimiento|herido_no_recuperado|fallado|sin_disparo,Si,idem,INDICADOR CLAVE de efectividad y bienestar
+98,E4. Encuentro / disparo (repetible),tiempo_hasta_muerte_seg,Tiempo hasta la muerte,integer,s,No,abatido,Humanitariedad
+99,E4. Encuentro / disparo (repetible),motivo_no_disparo,Motivo de no disparar,select_one,distancia|seguridad|identificacion_dudosa|no_objetivo|falla_arma,Si,resultado=sin_disparo,Analisis de oportunidades perdidas
+100,E4. Encuentro / disparo (repetible),tiempo_busqueda_min,Tiempo de busqueda,integer,min,No,herido o abatido,Esfuerzo adicional
+101,F. Animal (repetible),id_animal,ID del animal,uuid,automatico,Si,hay captura o abatido,Clave; vinculo con muestras
+102,F. Animal (repetible),especie,Especie,select_one,lista cerrada con foto,Si,idem,Selectividad
+103,F. Animal (repetible),condicion_objetivo,Condicion,select_one,objetivo|no_objetivo|domestico,Si,idem,SELECTIVIDAD; obligatorio
+104,F. Animal (repetible),sexo,Sexo,select_one,macho|hembra|indeterminado,Si,idem,Estructura de la remocion
+105,F. Animal (repetible),clase_edad,Clase de edad,select_one,cria|juvenil|subadulto|adulto,Si,idem,Efecto demografico
+106,F. Animal (repetible),peso_kg,Peso,decimal,kg,No,idem,Condicion poblacional
+107,F. Animal (repetible),condicion_corporal,Condicion corporal,select_one,1|2|3|4|5,No,idem,Estado poblacional
+108,F. Animal (repetible),estado_reproductivo,Estado reproductivo,select_one,lactante|gestante|activo|inactivo|indeterminado,Si,idem,Crias dependientes; estacionalidad
+109,F. Animal (repetible),estado_al_hallazgo,Estado al hallazgo,select_one,vivo_alerta|vivo_deprimido|inconsciente|muerto,Si,captura en dispositivo,Bienestar (criterio AFWA)
+110,F. Animal (repetible),parte_sujeta,Parte sujeta,select_one,pata_del_izq|pata_del_der|pata_tras_izq|pata_tras_der|cuello|torso|dos_patas,Si,captura en dispositivo,Desempeno del dispositivo (AFWA)
+111,F. Animal (repetible),posicion_sujecion,Posicion de la sujecion,select_one,dedos|almohadilla|metacarpo_metatarso|carpo_tarso,Si,captura en cepo o lazo de pie,Criterio AFWA
+112,F. Animal (repetible),indice_lesion,Indice de lesion,select_one,0|1|2|3|4,Si,captura en dispositivo,Humanitariedad; comparabilidad internacional
+113,F. Animal (repetible),autolesion,Autolesion presente,select_one,si|no,Si,captura en dispositivo,Bienestar
+114,F. Animal (repetible),tiempo_retencion_h,Tiempo de retencion estimado,decimal,h,Si,captura en dispositivo,Bienestar y validez del metodo
+115,F. Animal (repetible),destino,Destino del animal,select_one,eutanasia|liberado_in_situ|liberado_con_marca|trasladado|escapo|muerto_en_dispositivo|escapo_por_breakaway,Si,idem,Resultado efectivo de la operacion
+116,F. Animal (repetible),metodo_eutanasia,Metodo de eutanasia,select_one,disparo|otro,Si,destino=eutanasia,Cumplimiento SOP
+117,F. Animal (repetible),zona_impacto_eutanasia,Zona de impacto,select_one,temporal|frontal|otra,Si,metodo=disparo,Cumplimiento SOP
+118,F. Animal (repetible),n_disparos_eutanasia,Disparos para el sacrificio,integer,1-n,Si,metodo=disparo,Humanitariedad
+119,F. Animal (repetible),tiempo_inconsciencia_seg,Tiempo hasta la inconsciencia,integer,s,No,destino=eutanasia,Humanitariedad
+120,F. Animal (repetible),marcaje,Marcaje aplicado,select_one,ninguno|caravana|collar|microchip,Si,destino=liberado_con_marca,Recaptura; estimacion poblacional
+121,F. Animal (repetible),muestras,Muestras tomadas,select_multiple,sangre|hisopado|diente|estomago|tejido|ectoparasitos|ninguna,Si,idem,Sanidad animal y dieta
+122,F. Animal (repetible),disposicion_cadaver,Disposicion del cadaver,select_one,enterrado|incinerado|entregado|dejado_in_situ,Si,animal muerto,Bioseguridad
+123,F. Animal (repetible),foto_animal,Foto del animal,image,-,Si,condicion_objetivo!=objetivo,Verificacion de identificacion
+124,G. Incidentes,tipo_incidente,Tipo de incidente,select_one,lesion_operador|conflicto_terceros|perdida_equipo|captura_domestico|falla_dispositivo,Si,hay incidente,Gestion de riesgo y seguro
+125,G. Incidentes,descripcion_incidente,Descripcion,text,-,Si,hay incidente,Mejora continua
+126,G. Incidentes,notificacion_propietario,Propietario notificado,select_one,si|no|no_aplica,Si,captura_domestico,Requisito legal y social
